@@ -1,0 +1,454 @@
+@font-face {
+    font-family: 'Tamil';
+    src: url(/fonts/noto-sans-tamil-tamil-400-normal.woff2) format('woff2');
+    font-weight: 400;
+    font-display: swap
+}
+
+@font-face {
+    font-family: 'Tamil';
+    src: url(/fonts/noto-sans-tamil-tamil-600-normal.woff2) format('woff2');
+    font-weight: 600 700;
+    font-display: swap
+}
+
+:root {
+    --ink: #241a38;
+    --deep: #2b1b4d;
+    --gold: #e0a526;
+    --paper: #fbf7ef;
+    --card: #fff;
+    --line: #e4dccb;
+    --bad: #9d1c1c;
+    --good: #17603a
+}
+
+* {
+    box-sizing: border-box
+}
+
+[hidden] {
+    display: none !important
+}
+
+body {
+    margin: 0;
+    font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, 'Tamil', sans-serif;
+    background: var(--paper);
+    color: var(--ink)
+}
+
+button {
+    font: inherit;
+    cursor: pointer
+}
+
+main {
+    max-width: 932px;
+    margin: auto;
+    padding: 16px;
+    min-height: 70vh
+}
+
+h1 {
+    line-height: 1.35;
+    font-size: 1.7rem
+}
+
+h2 {
+    margin-top: 36px;
+    line-height: 1.35;
+    font-size: 1.3rem
+}
+
+.hero {
+    background: linear-gradient(135deg, #3b2670, #1d1238);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center
+}
+
+.hero h1 {
+    margin: 0;
+    color: var(--gold)
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 1.05rem
+}
+
+.card p {
+    margin: 6px 0 12px;
+    flex: 1
+}
+
+.card button {
+    background: none;
+    border: 1px solid var(--deep);
+    color: var(--deep);
+    border-radius: 8px;
+    padding: 4px 14px
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px
+}
+
+.wide {
+    grid-column: 1/-1
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: 600;
+    min-width: 0
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+    font-weight: 400;
+    padding: 9px 10px;
+    border: 1px solid #bbb0cc;
+    border-radius: 8px;
+    width: 100%;
+    background: #fff;
+    color: inherit
+}
+
+[aria-invalid=true] {
+    border-color: var(--bad);
+    border-width: 2px
+}
+
+fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0
+}
+
+legend {
+    font-weight: 600;
+    padding: 0;
+    margin-bottom: 6px
+}
+
+.slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+.slots button {
+    border: 1px solid var(--deep);
+    background: #fff;
+    color: var(--deep);
+    border-radius: 8px;
+    padding: 8px 14px;
+    min-width: 112px
+}
+
+.slots button[aria-pressed=true] {
+    background: var(--deep);
+    color: #fff
+}
+
+.slots button.booked,
+.slots button.past {
+    border-color: var(--line);
+    background: #eee9df;
+    color: #766f66
+}
+
+.slots small {
+    display: block
+}
+
+.primary {
+    background: var(--gold);
+    color: var(--deep);
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 26px;
+    font-weight: 700
+}
+
+.primary:disabled {
+    opacity: .6;
+    cursor: wait
+}
+
+.small {
+    font-size: .9rem;
+    margin: 0
+}
+
+#message:empty {
+    display: none
+}
+
+#message {
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: #fdecec;
+    color: var(--bad)
+}
+
+#message.ok {
+    background: #e7f5ec;
+    color: var(--good)
+}
+
+#message ul {
+    margin: 8px 0 0;
+    padding-left: 20px
+}
+
+dt {
+    font-weight: 700;
+    margin-top: 14px
+}
+
+dd {
+    margin: 0
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #6d6480
+}
+
+@media(max-width:600px) {
+    form {
+        grid-template-columns: 1fr
+    }
+}
+
+.wabtn {
+    display: inline-block;
+    margin-top: 10px;
+    background: #17603a;
+    color: #fff;
+    border-radius: 8px;
+    padding: 8px 16px;
+    text-decoration: none;
+    font-weight: 700
+}
+
+/* Navigation bar */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--deep);
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 4px 18px #1d123833
+}
+
+.bar {
+    max-width: 932px;
+    margin: auto;
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: 'brand nav lang';
+    align-items: center;
+    gap: 10px 18px
+}
+
+.brand {
+    grid-area: brand;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    text-decoration: none;
+    min-width: 0
+}
+
+.brand svg {
+    flex: none
+}
+
+nav {
+    grid-area: nav;
+    display: flex;
+    gap: 4px
+}
+
+nav a {
+    color: #e9e3f7;
+    text-decoration: none;
+    padding: 7px 15px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background .2s
+}
+
+nav a:hover {
+    background: #ffffff1a;
+    color: #fff
+}
+
+nav a[aria-current=page] {
+    background: var(--gold);
+    color: var(--deep);
+    font-weight: 600
+}
+
+.lang {
+    grid-area: lang;
+    display: flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: #ffffff14;
+    border: 1px solid #ffffff2e
+}
+
+.lang button {
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: #fff;
+    padding: 3px 13px;
+    font-size: .9rem;
+    white-space: nowrap
+}
+
+.lang button[aria-pressed=true] {
+    background: #fff;
+    color: var(--deep);
+    font-weight: 600
+}
+
+header a:focus-visible,
+header button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px
+}
+
+h2 {
+    scroll-margin-top: 80px
+}
+
+@media(max-width:760px) {
+    .bar {
+        grid-template-columns: 1fr auto;
+        grid-template-areas: 'brand lang' 'nav nav'
+    }
+
+    .brand {
+        font-size: 1rem;
+        gap: 8px
+    }
+
+    .brand svg {
+        width: 30px;
+        height: 30px
+    }
+
+    nav {
+        justify-content: space-around;
+        border-top: 1px solid #ffffff1f;
+        padding-top: 8px
+    }
+
+    nav a {
+        padding: 5px 10px;
+        font-size: .95rem
+    }
+
+    .lang button {
+        padding: 3px 9px;
+        font-size: .82rem
+    }
+}
+
+@media(max-width:360px) {
+    nav {
+        flex-wrap: wrap;
+        justify-content: center
+    }
+
+    nav a {
+        padding: 4px 8px;
+        font-size: .85rem
+    }
+}
+/* @font-face{font-family:'Tamil';src:url(/fonts/noto-sans-tamil-tamil-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Tamil';src:url(/fonts/noto-sans-tamil-tamil-600-normal.woff2) format('woff2');font-weight:600 700;font-display:swap}
+:root{--ink:#241a38;--deep:#2b1b4d;--gold:#e0a526;--paper:#fbf7ef;--card:#fff;--line:#e4dccb;--bad:#9d1c1c;--good:#17603a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,'Tamil',sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px max(16px,calc((100% - 900px)/2))}
+.brand{color:var(--gold);font-weight:700;font-size:1.15rem;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:20px;width:100%}
+nav a{color:#fff;text-decoration:none;padding:4px 0;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--gold)}
+button{font:inherit;cursor:pointer}
+.lang button{background:none;color:#fff;border:1px solid #ffffff66;padding:2px 12px}
+.lang button:first-child{border-radius:20px 0 0 20px}.lang button:last-child{border-radius:0 20px 20px 0}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+main{max-width:932px;margin:auto;padding:16px;min-height:70vh}
+h1{line-height:1.35;font-size:1.7rem}h2{margin-top:36px;line-height:1.35;font-size:1.3rem}
+.hero{background:linear-gradient(135deg,#3b2670,#1d1238);color:#fff;border-radius:16px;padding:28px 24px;text-align:center}
+.hero h1{margin:0;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:flex-start}
+.card h3{margin:0;font-size:1.05rem}.card p{margin:6px 0 12px;flex:1}
+.card button{background:none;border:1px solid var(--deep);color:var(--deep);border-radius:8px;padding:4px 14px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.wide{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;min-width:0}
+input,select,textarea{font:inherit;font-weight:400;padding:9px 10px;border:1px solid #bbb0cc;border-radius:8px;width:100%;background:#fff;color:inherit}
+[aria-invalid=true]{border-color:var(--bad);border-width:2px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin-bottom:6px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{border:1px solid var(--deep);background:#fff;color:var(--deep);border-radius:8px;padding:8px 14px;min-width:112px}
+.slots button[aria-pressed=true]{background:var(--deep);color:#fff}
+.slots button.booked,.slots button.past{border-color:var(--line);background:#eee9df;color:#766f66}
+.slots small{display:block}
+.primary{background:var(--gold);color:var(--deep);border:0;border-radius:10px;padding:11px 26px;font-weight:700}
+.primary:disabled{opacity:.6;cursor:wait}
+.small{font-size:.9rem;margin:0}
+#message:empty{display:none}
+#message{border-radius:8px;padding:12px 14px;background:#fdecec;color:var(--bad)}
+#message.ok{background:#e7f5ec;color:var(--good)}
+#message ul{margin:8px 0 0;padding-left:20px}
+dt{font-weight:700;margin-top:14px}dd{margin:0}
+footer{text-align:center;padding:20px;color:#6d6480}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+nav a[aria-current=page]{border-color:var(--gold)}
+.wabtn{display:inline-block;margin-top:10px;background:#17603a;color:#fff;border-radius:8px;padding:8px 16px;text-decoration:none;font-weight:700} */

@@ -1,5 +1,8 @@
 {
-  "name": { "en": "Your Astrology Centre", "ta": "உங்கள் ஜோதிட நிலையம்" },
+  "name": {
+    "en": "Sri Arul Jothidam",
+    "ta": "ஸ்ரீ அருள் ஜோதிடம்"
+  },
   "phone": "+91 00000 00000",
   "whatsapp": "910000000000",
   "email": "you@example.com",
